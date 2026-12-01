@@ -6,7 +6,6 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { Muted } from "@/components/ui/typography";
 import { useState } from "react";
 
 const formSchema = z.object({
@@ -47,21 +46,35 @@ export default function FormClient() {
 
                 {/* Name field */}
                 <div className="space-y-1">
-                    <Input placeholder="Name" {...register("name")} />
+                    <label htmlFor="name" className="block text-sm font-medium">Name</label>
+                    <Input
+                        id="name"
+                        autoComplete="name"
+                        aria-invalid={Boolean(errors.name)}
+                        aria-describedby={errors.name ? "name-error" : undefined}
+                        {...register("name")}
+                    />
                     {errors.name && (
-                        <Muted className="text-red-500 text-sm">
+                        <p id="name-error" role="alert" className="text-red-500 text-sm">
                             {errors.name.message}
-                        </Muted>
+                        </p>
                     )}
                 </div>
 
                 {/* Email field */}
                 <div className="space-y-1">
-                    <Input placeholder="Email" {...register("email")} />
+                    <label htmlFor="email" className="block text-sm font-medium">Email</label>
+                    <Input
+                        id="email"
+                        autoComplete="email"
+                        aria-invalid={Boolean(errors.email)}
+                        aria-describedby={errors.email ? "email-error" : undefined}
+                        {...register("email")}
+                    />
                     {errors.email && (
-                        <Muted className="text-red-500 text-sm">
+                        <p id="email-error" role="alert" className="text-red-500 text-sm">
                             {errors.email.message}
-                        </Muted>
+                        </p>
                     )}
                 </div>
 
@@ -75,7 +88,7 @@ export default function FormClient() {
 
                 {/* Success message */}
                 {submitted && (
-                    <div className="text-green-600 dark:text-green-400 text-center text-sm font-medium">
+                    <div role="status" className="text-green-600 dark:text-green-400 text-center text-sm font-medium">
                         Form submitted successfully!
                     </div>
                 )}
